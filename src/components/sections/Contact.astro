@@ -1,0 +1,169 @@
+---
+/**
+ * Contact section:
+ * - Left column: business contact details + hours + map embed
+ * - Right column: Formspree form (static-friendly, no backend)
+ * Notes:
+ * - Keep fields generic (no sensitive data).
+ * - _next redirects to /thank-you
+ */
+
+const { business } = Astro.props;
+
+const phonePrimaryHref = `tel:${business.phones.primary.e164}`;
+const phoneSecondary = business.phones?.secondary;
+const phoneSecondaryHref = phoneSecondary?.e164 ? `tel:${phoneSecondary.e164}` : "";
+
+const showEmail = business.email_public && String(business.email_public).trim().length > 0;
+
+const formAction = business.forms?.formspree_endpoint || "";
+const hasForm = formAction && String(formAction).includes("formspree.io");
+
+type Hour = { day: string; open: string; close: string; closed: boolean };
+const hours: Hour[] = (business.hours || []) as Hour[];
+---
+
+<section id="contact" class="section">
+  <div class="container">
+    <div style="margin-bottom: 18px;">
+      <h2 style="margin:0;">Contact</h2>
+      <p class="muted" style="margin:8px 0 0;">
+        Tell us what you need and we’ll get back to you.
+      </p>
+    </div>
+
+    <div class="grid grid--2">
+      <!-- Left: Details -->
+      <div class="card" style="padding: 18px;">
+        <div style="display:grid; gap: 14px;">
+          <div>
+            <div class="muted" style="font-weight:700; margin-bottom: 6px;">Phone</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn--primary" href={phonePrimaryHref}>
+                {business.phones.primary.label}: {business.phones.primary.display}
+              </a>
+
+              {phoneSecondary?.e164 && (
+                <a class="btn" href={phoneSecondaryHref}>
+                  {phoneSecondary.label}: {phoneSecondary.display}
+                </a>
+              )}
+            </div>
+          </div>
+
+          {showEmail && (
+            <div>
+              <div class="muted" style="font-weight:700; margin-bottom: 6px;">Email</div>
+              <a href={`mailto:${business.email_public}`}>{business.email_public}</a>
+            </div>
+          )}
+
+          {(business.address?.line1 || business.address?.city || business.address?.state || business.address?.zip) && (
+            <div>
+              <div class="muted" style="font-weight:700; margin-bottom: 6px;">Address</div>
+              <div>
+                {business.address.line1 && <div>{business.address.line1}</div>}
+                {business.address.line2 && <div>{business.address.line2}</div>}
+                {(business.address.city || business.address.state || business.address.zip) && (
+                  <div>
+                    {business.address.city}{business.address.city && business.address.state ? ", " : ""}{business.address.state} {business.address.zip}
+                  </div>
+                )}
+              </div>
+            </div>
+    )}
+
+
+          <div>
+            <div class="muted" style="font-weight:700; margin-bottom: 6px;">Hours</div>
+            <div style="display:grid; gap: 6px;">
+              {hours.map((h) => (
+                <div style="display:flex; justify-content:space-between; gap: 12px;">
+                  <span>{h.day}</span>
+                  <span class="muted">
+                    {h.closed ? "Closed" : `${h.open} – ${h.close}`}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {business.map_embed_url && (
+            <div style="border:1px solid var(--border); border-radius: var(--radius-md); overflow:hidden;">
+              <iframe
+                title="Map"
+                src={business.map_embed_url}
+                width="100%"
+                height="260"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                style="border:0;"
+              ></iframe>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="card" style="padding: 18px; align-self: start;">
+
+        <div style="font-weight:800; margin-bottom: 10px;">Request a free estimate</div>
+
+        {!hasForm && (
+         <div style="display:grid; gap: 10px;">
+          <p class="muted" style="margin:0;">
+            Prefer a quick estimate? Call or email us and we’ll get back to you ASAP.
+        </p>
+
+          <div style="display:flex; gap: 10px; flex-wrap:wrap;">
+            <a class="btn btn--primary" href={phonePrimaryHref}>Call now</a>
+              {showEmail && <a class="btn" href={`mailto:${business.email_public}`}>Email us</a>}
+          </div>
+
+          </div>
+       )}
+        
+        {hasForm && (
+          <form action={formAction} method="POST" class="form">
+            <div class="form__grid">
+              <label class="form__field">
+                <span class="form__label">Name</span>
+                <input name="name" required />
+              </label>
+
+              <label class="form__field">
+                <span class="form__label">Phone</span>
+                <input name="phone" inputmode="tel" required />
+              </label>
+
+              <label class="form__field" style="grid-column: 1 / -1;">
+                <span class="form__label">Email (optional)</span>
+                <input name="email" type="email" />
+              </label>
+
+              <label class="form__field" style="grid-column: 1 / -1;">
+                <span class="form__label">Project details</span>
+                <textarea name="details" rows="5" placeholder="What are you looking to get done?"></textarea>
+              </label>
+            </div>
+
+            <!-- Honeypot (basic spam filter) -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <!-- Redirect after submit -->
+            <input type="hidden" name="_next" value="/thank-you" />
+
+            <div style="margin-top: 14px; display:flex; gap: 10px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn--primary" type="submit">Send request</button>
+              <a class="btn" href={phonePrimaryHref}>Or call now</a>
+            </div>
+
+            <p class="muted" style="margin: 12px 0 0; font-size: var(--text-sm);">
+              Please don’t include sensitive info. We’ll confirm details by phone.
+            </p>
+          </form>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

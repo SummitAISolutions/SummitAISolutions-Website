@@ -1,0 +1,25 @@
+# Feature Switchboard
+# Default = brochure mode (fast deploy). Turn on SEO mode per client.
+
+mode: brochure  # brochure | seo
+
+sections:
+  trust: true
+  services: true
+  process: true
+  gallery: false
+  faq: false
+  contact: true
+  team: false
+  statsBar: false
+  serviceArea: false
+
+seo:
+  servicesPages: false
+  blog: false
+  schema: false
+  analytics: false
+
+forms:
+  variant: basic   # basic | expanded
+  captureUtm: true

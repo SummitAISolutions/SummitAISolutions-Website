@@ -1,0 +1,39 @@
+---
+const { business, hasContact = true } = Astro.props;
+const phoneHref = business?.phones?.primary?.e164 ? `tel:${business.phones.primary.e164}` : "tel:";
+const primaryHref = hasContact ? "#contact" : phoneHref;
+---
+
+<section id="top" class="hero">
+  <div class="container hero__inner">
+    <div>
+      <h1 class="hero__title">{business.tagline}</h1>
+      <p class="hero__sub">
+        Serving {business.service_areas?.slice(0, 3).join(", ")} and nearby.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href={primaryHref}>{business.cta.primary_text}</a>
+        <a class="btn" href={phoneHref}>{business.cta.secondary_text}</a>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <div class="badges">
+          {business.trust_badges?.map((b) => <span class="badge">{b.text}</span>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 18px;">
+      <div class="muted" style="font-weight: 700; margin-bottom: 10px;">Quick details</div>
+      <div style="display:grid; gap:10px;">
+        <div><strong>Phone:</strong> {business.phones.primary.display}</div>
+        <div>
+          <strong>Hours:</strong>{" "}
+          {business.hours?.find((h) => h.day === "Mon")?.open} – {business.hours?.find((h) => h.day === "Mon")?.close} (weekdays)
+        </div>
+        <div><strong>Area:</strong> {business.service_areas?.join(", ")}</div>
+      </div>
+    </div>
+  </div>
+</section>

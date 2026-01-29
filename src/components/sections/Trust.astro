@@ -1,0 +1,31 @@
+---
+/**
+ * Trust section
+ * Purpose: quick credibility boost under hero (proof + reassurance).
+ * Data: business.trust_badges and optional testimonials count.
+ */
+const { business, testimonials } = Astro.props;
+
+const count = Array.isArray(testimonials) ? testimonials.length : 0;
+---
+
+<section id="trust" class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="card" style="padding: 18px;">
+      <div class="grid grid--3">
+        <div>
+          <div style="font-weight:800; margin-bottom: 6px;">Trusted local work</div>
+          <div class="muted">
+            {count > 0 ? `${count}+ recent reviews available.` : "Built on referrals and clean work."}
+          </div>
+        </div>
+
+        <div style="grid-column: span 2;">
+          <div class="badges">
+            {business.trust_badges?.map((b) => <span class="badge">{b.text}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

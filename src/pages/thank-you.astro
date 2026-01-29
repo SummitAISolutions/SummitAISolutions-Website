@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getSiteData } from "../lib/siteData";
+
+const { business } = getSiteData();
+const phoneHref = `tel:${business.phones.primary.e164}`;
+---
+
+<Layout title={`${business.name} — Thanks`} description="Request received">
+  <section class="section">
+    <div class="container">
+      <h1 style="margin:0 0 10px;">Thanks — we got it.</h1>
+      <p class="muted" style="margin:0 0 18px;">
+        We’ll review your request and reach out soon.
+      </p>
+
+      <div style="display:flex; gap: 12px; flex-wrap:wrap;">
+        <a class="btn btn--primary" href={phoneHref}>Call now</a>
+        <a class="btn" href="/">Back to home</a>
+      </div>
+    </div>
+  </section>
+</Layout>

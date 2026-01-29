@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getSiteData } from "../lib/siteData";
+
+import Hero from "../components/sections/Hero.astro";
+import Trust from "../components/sections/Trust.astro";
+import Services from "../components/sections/Services.astro";
+import Process from "../components/sections/Process.astro";
+import Gallery from "../components/sections/Gallery.astro";
+import FAQ from "../components/sections/FAQ.astro";
+import Contact from "../components/sections/Contact.astro";
+
+const { features, business, services, processSteps, testimonials, gallery, faqs } = getSiteData();
+
+const hasFaq = Array.isArray(faqs) && faqs.length > 0;
+const hasGallery = Array.isArray(gallery) && gallery.length > 0;
+---
+
+<Layout
+  title={business.name}
+  description={business.tagline}
+  business={business}
+  hasServices={features.sections.services}
+  hasContact={features.sections.contact}
+  hasFaq={features.sections.faq && hasFaq}
+  hasGallery={features.sections.gallery && hasGallery}
+>
+  {/* Hero is always on (site should never look empty) */}
+  <Hero business={business} hasContact={features.sections.contact} />
+
+  {features.sections.services && (
+    <Services services={services} />
+  )}
+
+  {features.sections.process && (
+    <Process process={processSteps} />
+  )}
+
+  {features.sections.gallery && hasGallery && (
+    <Gallery gallery={gallery} />
+  )}
+
+  {features.sections.faq && hasFaq && (
+    <FAQ faqs={faqs} />
+  )}
+
+  {features.sections.contact && (
+    <Contact business={business} />
+  )}
+</Layout>

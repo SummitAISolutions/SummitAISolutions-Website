@@ -1,0 +1,83 @@
+name: "Day By Day Junk Removal"
+tagline: "Reliable, hardworking, affordable, and community-focused."
+
+phones:
+  primary:
+    label: "Call"
+    display: "(208) 919-3020"
+    e164: "+12089193020"
+  secondary:
+    label: ""
+    display: ""
+    e164: ""
+
+email_public: "DBDjunkremoval@gmail.com" # optional; leave blank to hide
+
+address:
+  line1: ""
+  line2: ""
+  city: ""
+  state: ""
+  zip: ""
+
+hours:
+  - day: "Mon"
+    open: "8:00am"
+    close: "5:00pm"
+    closed: false
+  - day: "Tue"
+    open: "8:00am"
+    close: "5:00pm"
+    closed: false
+  - day: "Wed"
+    open: "8:00am"
+    close: "5:00pm"
+    closed: false
+  - day: "Thu"
+    open: "8:00am"
+    close: "5:00pm"
+    closed: false
+  - day: "Fri"
+    open: "8:00am"
+    close: "5:00pm"
+    closed: false
+  - day: "Sat"
+    open: ""
+    close: ""
+    closed: true
+  - day: "Sun"
+    open: ""
+    close: ""
+    closed: true
+
+service_areas:
+  - "Boise"
+  - "Meridian"
+  - "Nampa"
+  - "Eagle"
+
+map_embed_url: ""
+
+social:
+  facebook: ""
+  instagram: ""
+  google_business: ""
+
+cta:
+  primary_text: "Get a Free Estimate"
+  secondary_text: "Call Now"
+
+forms:
+  formspree_endpoint: ""
+
+trust_badges:
+  - text: "Free Estimates"
+  - text: "Locally Owned"
+  - text: "Fast & Affordable"
+
+modules:
+  gallery: false
+  testimonials: false
+  about: false
+  financing: false
+  promotions: false

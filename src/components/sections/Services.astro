@@ -1,0 +1,21 @@
+---
+const { services } = Astro.props;
+---
+
+<section id="services" class="section">
+  <div class="container">
+    <div style="margin-bottom: 18px;">
+      <h2 style="margin:0;">Services</h2>
+      <p class="muted" style="margin:8px 0 0;">Clear work, clear pricing, clean finish.</p>
+    </div>
+
+    <div class="grid grid--2">
+      {services.map((s) => (
+        <div class="card" style="padding: 18px;">
+          <div style="font-weight: 800; margin-bottom: 8px;">{s.title}</div>
+          <div class="muted">{s.description}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

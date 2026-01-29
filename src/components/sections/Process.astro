@@ -1,0 +1,27 @@
+---
+/**
+ * Process section
+ * Purpose: set expectations + reduce friction (3-step flow).
+ * Data: process.yml (list of {title, description})
+ */
+const { process } = Astro.props;
+---
+
+<section id="process" class="section">
+  <div class="container">
+    <div style="margin-bottom: 18px;">
+      <h2 style="margin:0;">How it works</h2>
+      <p class="muted" style="margin:8px 0 0;">Simple, clear, and professional from start to finish.</p>
+    </div>
+
+    <div class="grid grid--3">
+      {process.map((step, idx) => (
+        <div class="card" style="padding: 18px;">
+          <div class="muted" style="font-weight:800; margin-bottom: 8px;">Step {idx + 1}</div>
+          <div style="font-weight:900; margin-bottom: 8px;">{step.title}</div>
+          <div class="muted">{step.description}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

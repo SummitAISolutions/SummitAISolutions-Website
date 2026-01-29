@@ -1,0 +1,25 @@
+---
+/**
+ * FAQ section
+ * Data: faq.yml (list of {q, a})
+ */
+const { faqs } = Astro.props;
+---
+
+<section id="faq" class="section">
+  <div class="container">
+    <div style="margin-bottom: 18px;">
+      <h2 style="margin:0;">FAQ</h2>
+      <p class="muted" style="margin:8px 0 0;">Quick answers to common questions.</p>
+    </div>
+
+    <div class="grid" style="gap: 12px;">
+      {faqs.map((f) => (
+        <details class="card" style="padding: 16px;">
+          <summary style="cursor:pointer; font-weight: 800;">{f.q}</summary>
+          <div class="muted" style="margin-top: 10px;">{f.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

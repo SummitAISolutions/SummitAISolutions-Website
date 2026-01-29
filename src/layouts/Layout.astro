@@ -1,0 +1,72 @@
+---
+import "../styles/global.css";
+
+type Props = {
+  title: string;
+  description?: string;
+  business: any;
+
+  // These are computed by the page (and should already reflect feature toggles)
+  hasFaq?: boolean;
+  hasGallery?: boolean;
+  hasServices?: boolean;
+  hasContact?: boolean;
+};
+
+const {
+  title,
+  description = "",
+  business,
+  hasFaq = true,
+  hasGallery = false,
+  hasServices = true,
+  hasContact = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/">
+          <img class="brand__logo" src="/images/logo.svg" alt={`${business?.name ?? "Brand"} logo`} width="32" height="32" />
+              <span class="brand__text">{business?.name ?? "Brand"}</span>
+        </a>
+
+        <nav class="nav">
+          {hasServices && <a href="#services">Services</a>}
+          {hasGallery && <a href="#gallery">Work</a>}
+          {hasFaq && <a href="#faq">FAQ</a>}
+          {hasContact && <a href="#contact">Contact</a>}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+     <div class="container site-footer__inner">
+      <div class="muted">© {new Date().getFullYear()} {business?.name ?? "Brand"}</div>
+        <div class="footer__credit">
+          <a href="https://summitaisolutions.ai" target="_blank" rel="noopener">
+            Built by Summit AI Solutions
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
