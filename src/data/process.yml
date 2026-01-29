@@ -1,6 +1,8 @@
-- title: "Request"
-  description: "Send a quick request or call. We’ll confirm details."
-- title: "Estimate"
-  description: "We’ll provide a clear estimate and timeline."
+- title: "Align"
+  description: "We confirm goals, pages, and content. Then we lock the structure so the build stays fast."
+
 - title: "Build"
-  description: "We complete the work and leave the site clean."
+  description: "We ship a clean Astro site with modern styling, responsive layout, and deploy-ready setup."
+
+- title: "Run"
+  description: "We host, maintain, and iterate. When it makes sense, we add AI systems to improve operations."

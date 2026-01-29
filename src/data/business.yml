@@ -1,17 +1,17 @@
-name: "Day By Day Junk Removal"
-tagline: "Reliable, hardworking, affordable, and community-focused."
+name: "Summit AI Solutions"
+tagline: "Websites first. Hosting & maintenance. Then practical AI systems."
 
 phones:
   primary:
     label: "Call"
-    display: "(208) 919-3020"
-    e164: "+12089193020"
+    display: "(208) 880-9362"
+    e164: "+12088809362"
   secondary:
     label: ""
     display: ""
     e164: ""
 
-email_public: "DBDjunkremoval@gmail.com" # optional; leave blank to hide
+email_public: "samuel@summitaisolutions.ai"
 
 address:
   line1: ""

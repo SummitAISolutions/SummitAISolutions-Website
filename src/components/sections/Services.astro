@@ -2,18 +2,28 @@
 const { services } = Astro.props;
 ---
 
-<section id="services" class="section">
+<section id="services" class="section services">
   <div class="container">
-    <div style="margin-bottom: 18px;">
-      <h2 style="margin:0;">Services</h2>
-      <p class="muted" style="margin:8px 0 0;">Clear work, clear pricing, clean finish.</p>
+    <div class="services__head">
+      <h2 class="services__title">Services</h2>
+      <p class="muted services__sub">
+        Practical, reliable builds — done clean and shipped fast.
+      </p>
     </div>
 
-    <div class="grid grid--2">
-      {services.map((s) => (
-        <div class="card" style="padding: 18px;">
-          <div style="font-weight: 800; margin-bottom: 8px;">{s.title}</div>
-          <div class="muted">{s.description}</div>
+    <div class="services__grid">
+      {services.map((s, i) => (
+        <div class="service-card">
+          <div class="service-card__top">
+            <div class="service-card__icon" aria-hidden="true">
+              {(i + 1).toString().padStart(2, "0")}
+            </div>
+            <div class="service-card__text">
+              <div class="service-card__name">{s.title}</div>
+              <div class="muted service-card__desc">{s.description}</div>
+            </div>
+          </div>
+
         </div>
       ))}
     </div>

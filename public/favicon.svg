@@ -1,10 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>SummitAISolutions Minimal Mark (Transparent)</title>
+
   <defs>
-    <linearGradient id="g" x1="10" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2563eb"></stop>
-      <stop offset="1" stop-color="#16a34a"></stop>
+    <linearGradient id="mainGrad" x1="320" y1="240" x2="820" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6CF2C2"></stop>
+      <stop offset="0.55" stop-color="#1DD1A1"></stop>
+      <stop offset="1" stop-color="#38BDF8"></stop>
     </linearGradient>
+
+    <linearGradient id="facetGrad" x1="560" y1="420" x2="860" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"></stop>
+      <stop offset="1" stop-color="#0EA5E9"></stop>
+    </linearGradient>
+
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="b"></feGaussianBlur>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 0.28 0" result="g"></feColorMatrix>
+      <feMerge>
+        <feMergeNode in="g"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
   </defs>
-  <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#g)"></rect>
-  <path d="M22 40c2 2 5 3 9 3 5 0 8-2 8-5 0-3-3-4-7-5l-3-1c-5-1-9-3-9-8 0-6 5-10 13-10 5 0 9 1 12 4l-4 5c-2-2-5-3-8-3-4 0-6 2-6 4 0 3 3 4 7 5l3 1c6 1 9 4 9 9 0 7-6 11-15 11-6 0-11-2-14-5l5-5z" fill="#fff" opacity="0.95"></path>
+
+  <!-- Minimal mark -->
+  <g filter="url(#softGlow)">
+    <!-- Outer triangle -->
+    <path d="M512 180 L875 845 H149 L512 180 Z" fill="url(#mainGrad)"></path>
+
+    <!-- Inner cut to create border -->
+    <path d="M512 255 L792 790 H232 L512 255 Z" fill="#0B0F14" opacity="0.92"></path>
+
+    <!-- Right facet -->
+    <path d="M512 255 L792 790 H612
+             C590 740 570 705 546 660
+             C520 610 495 565 465 520
+             L512 255 Z" fill="url(#facetGrad)" opacity="0.95"></path>
+
+    <!-- Minimal notch detail -->
+    <path d="M512 490
+             C540 490 562 512 562 540
+             C562 568 540 590 512 590
+             C484 590 462 568 462 540
+             C462 512 484 490 512 490 Z" fill="#0B0F14" opacity="0.85"></path>
+    <path d="M512 508
+             C530 508 544 522 544 540
+             C544 558 530 572 512 572
+             C494 572 480 558 480 540
+             C480 522 494 508 512 508 Z" fill="#6CF2C2" opacity="0.85"></path>
+  </g>
 </svg>

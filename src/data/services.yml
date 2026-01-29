@@ -1,14 +1,14 @@
-- title: "Residential Junk Removal"
-  description: "Fast removal of unwanted items from homes, garages, basements, and yards."
+- title: "Fast, modern websites"
+  description: "Astro-based sites that load fast, look premium, and are easy to maintain. Clean structure, responsive layout, and clear messaging."
 
-- title: "Small Commercial Junk Removal"
-  description: "Affordable haul-away for offices, small shops, and property cleanups."
+- title: "Hosting + maintenance"
+  description: "Domain/DNS help, deployments, uptime, small edits, content updates, and ongoing improvements. You don’t need a dev team."
 
-- title: "Clean Outs"
-  description: "Full or partial cleanouts—move-outs, estate cleanouts, storage units, and more."
+- title: "AI + automation implementation"
+  description: "After the site is solid, we implement practical AI systems: intake workflows, internal tools, and automation that reduces manual work."
 
-- title: "Hauling"
-  description: "Pickup and haul-away for bulky items, debris, and general clutter—loaded and gone."
-  
-- title: "Light Demolition"
-  description: "Non-structural demo and teardown with safe removal and cleanup afterward."
+- title: "Internal tools & dashboards"
+  description: "Lightweight dashboards and forms that make operations smoother—built on simple, understandable foundations."
+
+- title: "Technical cleanup & migration"
+  description: "Fix messy repos, standardize structure, improve performance, and migrate from one-off HTML into a real maintainable setup."

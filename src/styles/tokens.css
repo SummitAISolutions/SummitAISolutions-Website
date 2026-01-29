@@ -4,17 +4,18 @@
 */
 
 :root {
-  /* Surfaces */
-  --bg: #f3f4f6;    /* light gray page background */
-  --surface: #ffffff; /* cards stay white */
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e6e8ee;
+    /* Surfaces */
+  --bg: #0b0f14;            /* page background */
+  --surface: #121826;       /* cards / panels */
+  --text: #e6e8ee;
+  --muted: #9aa4b2;
+  --border: #1f2937;
   --header-height: 72px;
 
   /* Brand */
-  --primary: #16a34a;
-  --primary-contrast: #ffffff;
+  --primary: #6cf2c2;       /* mint accent */
+  --primary-contrast: #0b0f14;
+
 
   /* Layout */
   --container: 1120px;

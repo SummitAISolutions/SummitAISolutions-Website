@@ -1,6 +1,4 @@
-:root {
-  --header-height: 64px; /* adjust if needed after you see it */
-}
+/* components.css — header/footer/brand/nav/badge/hero styling only */
 
 .site-header {
   position: fixed;
@@ -10,9 +8,7 @@
 
   height: var(--header-height);
 
-  background: rgba(255, 255, 255, 0.9);
-
-  /* Safari/iOS */
+  background: var(--glass);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 
@@ -26,27 +22,29 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0; /* we’ll use the height now */
+  padding: 0;
 }
 
-.brand{
+.brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+
   font-weight: 900;
   letter-spacing: -0.02em;
   font-size: 30px;
+
   color: var(--text);
   text-decoration: none;
 }
 
-.brand__logo{
+.brand__logo {
   border-radius: 10px;
   box-shadow: var(--shadow-sm);
 }
 
-.brand__text{
-  background: linear-gradient(90deg, #16a34a, #22c55e);
+.brand__text {
+  background: linear-gradient(90deg, var(--primary), var(--accent, #6cf2c2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -58,55 +56,97 @@
   color: var(--muted);
 }
 
+.nav a:hover {
+  text-decoration: none;
+  color: var(--text);
+}
+
 @media (min-width: 860px) {
-  .nav {
-    display: flex;
-  }
+  .nav { display: flex; }
 }
 
 .site-footer {
-  border-top: 1px solid var(--border);
-  padding: var(--space-6) 0;
   margin-top: var(--space-8);
+
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  border-top: 1px solid var(--border);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: 8px;
+  padding: 18px 0;
+  text-align: center;
+}
+
+.footer__credit { font-size: var(--text-sm); }
+
+.footer__credit a {
+  color: #60a5fa;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.footer__credit a:hover {
+  opacity: 1;
+  text-decoration: underline;
 }
 
 .badge {
   display: inline-flex;
+  gap: 8px;
+  align-items: center;
+
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255,255,255,0.7);
-  color: var(--muted);
+
+  background: rgba(108, 242, 194, 0.08);
+  color: var(--accent, #6cf2c2);
+
   font-weight: 600;
   font-size: var(--text-sm);
 }
 
-/* Hero: background image + overlay for modern look */
+/* Hero: background image + overlay */
 .hero {
   position: relative;
   overflow: hidden;
+
+  /* pull hero up so it begins behind the fixed header */
+  margin-top: calc(var(--header-height) * -1);
+
+  /* add header-height back as internal padding so text doesn't sit under nav */
+  padding-top: calc(var(--space-7) + var(--header-height));
+  padding-bottom: var(--space-6);
+
   background:
     linear-gradient(120deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.35)),
     url("/images/hero.png");
   background-size: cover;
   background-position: center;
-  padding: var(--space-7) 0 var(--space-6);
 }
 
-/* Make hero text pop on dark overlay */
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero text */
 .hero .hero__title,
 .hero .hero__sub {
   color: #ffffff;
 }
 
-.hero .hero__sub {
-  opacity: 0.9;
-}
+.hero .hero__sub { opacity: 0.9; }
 
-/* Make the right-side “Quick details” card feel premium */
+/* Right-side “Quick details” card */
 .hero .card {
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  background: rgba(255,255,255,0.92);
-  border: 1px solid rgba(230,232,238,0.9);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.08);
 }
